@@ -1,0 +1,13 @@
+node_modules/
+*.apk
+*.idsig
+*.jks
+*.keystore
+password
+.env*
+android/tools/
+android/classes/
+android/dex/
+android/assets/
+android/check/
+android/resources.zip

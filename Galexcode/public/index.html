@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Galexcode</title><meta name="theme-color" content="#0d0e10">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<main>
+<header><img src="icon.svg" width="44" alt=""><h1>Galexcode</h1>
+<div id="status" role="status">Ready</div>
+</header>
+<nav>
+<button id="compile"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>Compile</button>
+<button id="run"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.8Q6 3 7.7 4L20 11Q21.6 12 20 13L7.7 20Q6 21 6 19Z"/></svg>Run</button>
+<button id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Save</button>
+</nav>
+<section>
+<div class="bar">
+<svg class="cpp" viewBox="0 0 32 34"><path fill="#8acbff" d="M16 0 31 9v16l-15 9-15-9V9Z"/><path fill="#367ed3" d="m1 25 30-16v16l-15 9Z"/><path fill="#145299" d="m1 25 15-8 15 8-15 9Z"/><path stroke="white" stroke-width="4" fill="none" d="M20 12a7 7 0 1 0 0 10"/><path stroke="white" d="M18 17h5m-2.5-2.5v5M24 17h5m-2.5-2.5v5"/></svg>
+<label><input aria-label="Filename" id="filename" maxlength="90" value="main.cpp" spellcheck="false" autocapitalize="off"><svg viewBox="0 0 24 24"><path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/></svg></label>
+<span class="lang">C++ 17</span></div>
+<div class="surface"><canvas></canvas><div id="editor"></div></div>
+<footer><span id="pos">Ln 1, Col 1</span><span>UTF-8</span></footer>
+</section>
+<aside>
+<div><h2><svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7M12 19h8"/></svg>Console</h2><form id="console"><pre id="out" aria-live="polite"></pre><input hidden id="stdin" aria-label="Console input" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="send"></form></div>
+</aside>
+</main><script src="app.js" defer></script></html>
