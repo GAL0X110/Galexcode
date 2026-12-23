@@ -1,0 +1,33 @@
+const {chromium}=require('playwright'), assert=require('assert'),fs=require('fs');
+(async()=>{
+const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+try{
+const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+await p.route('**/*',r=>{
+let u =new URL(r.request().url())
+if(u.hostname!='appassets.androidplatform.net')return r.abort()
+if(process.argv[2] && u.pathname==='/worker.js')return r.fulfill({contentType:'application/javascript',body:'WebAssembly.Suspending=undefined;'+fs.readFileSync('check/assets/web/worker.js','utf8')})
+return r.fulfill({path:'check/assets/web'+u.pathname,contentType:u.pathname.endsWith('.gz')?'application/octet-stream':undefined})
+})
+await p.addInitScript(()=>window.GalexAndroid={save:(name,code)=>window.saved={name,code}})
+await p.goto('https://appassets.androidplatform.net/index.html')
+await p.waitForSelector('.cm-content')
+await p.locator('.cm-content').focus()
+await p.keyboard.press('Control+a')
+await p.keyboard.insertText('if (a) {')
+await p.keyboard.press('Enter')
+await p.keyboard.insertText('if (b) {')
+await p.keyboard.press('Enter')
+await p.keyboard.insertText('abc();')
+const code=()=>p.evaluate(()=>localStorage.code)
+console.log(JSON.stringify(await code()))
+assert.equal(await code(),'if (a) {\n    if (b) {\n        abc();')
+await p.keyboard.press('Tab')
+assert((await code()).includes('\n            abc();'))
+await p.keyboard.press('Shift+Tab')
+assert((await code()).includes('\n        abc();'))
+await p.click('#save')
+assert.equal(await p.evaluate(()=>window.saved.code),await code())
+console.log('PASS')
+}finally{await b.close()}
+})()

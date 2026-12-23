@@ -16,11 +16,11 @@
 <div class="bar">
 <svg class="cpp" viewBox="0 0 32 34"><path fill="#8acbff" d="M16 0 31 9v16l-15 9-15-9V9Z"/><path fill="#367ed3" d="m1 25 30-16v16l-15 9Z"/><path fill="#145299" d="m1 25 15-8 15 8-15 9Z"/><path stroke="white" stroke-width="4" fill="none" d="M20 12a7 7 0 1 0 0 10"/><path stroke="white" d="M18 17h5m-2.5-2.5v5M24 17h5m-2.5-2.5v5"/></svg>
 <label><input aria-label="Filename" id="filename" maxlength="90" value="main.cpp" spellcheck="false" autocapitalize="off"><svg viewBox="0 0 24 24"><path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/></svg></label>
-<span class="lang">C++ 17</span></div>
+<div class="tools"><button id="open" aria-label="Open CPP file" title="Open"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l3 3h8v3H6l-3 8h16l3-8"/></svg></button><button id="copy" aria-label="Copy all code" title="Copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button></div><input id="picker" type="file" hidden accept=".cpp,.cc,.cxx,.c,.h,.hpp,.txt"><span class="lang">C++ 17</span></div>
 <div class="surface"><canvas></canvas><div id="editor"></div></div>
 <footer><span id="pos">Ln 1, Col 1</span><span>UTF-8</span></footer>
 </section>
 <aside>
 <div><h2><svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7M12 19h8"/></svg>Console</h2><form id="console"><pre id="out" aria-live="polite"></pre><input hidden id="stdin" aria-label="Console input" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="send"></form></div>
 </aside>
-</main><script src="app.js" defer></script></html>
+</main><div id="keys" hidden></div><div id="toast" role="status" hidden></div><script src="app.js" defer></script></html>

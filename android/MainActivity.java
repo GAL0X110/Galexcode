@@ -53,10 +53,24 @@ public class MainActivity extends Activity {
                 return new WebResourceResponse("text/plain","UTF-8",null);
             }
         });
+        web.setWebChromeClient(new WebChromeClient());
         web.addJavascriptInterface(new Export(),"GalexAndroid");
         web.loadUrl(BASE+"index.html");
     }
     public class Export {
+        @JavascriptInterface public void copy(String text){
+            runOnUiThread(()->{
+                android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
+                clipboard.setPrimaryClip(android.content.ClipData.newPlainText("C++",text));
+            });
+        }
+        @JavascriptInterface public void openFile(){
+            runOnUiThread(()->{
+                try {startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),2);}
+                catch(Exception e){notice("Could not open file picker");}
+            });
+        }
         @JavascriptInterface public void save(String name,String source){
             runOnUiThread(()->{
                 if(pending!=null)return;
@@ -75,6 +89,27 @@ public class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request==2 && result==RESULT_OK && data!=null && data.getData()!=null){
+            Uri uri=data.getData();
+            if(!"content".equals(uri.getScheme()))return;
+            new Thread(()->{
+                try(InputStream stream=getContentResolver().openInputStream(uri);
+                    android.database.Cursor cursor=getContentResolver().query(uri,new String[]{"_display_name"},null,null,null)){
+                    String file=cursor!=null && cursor.moveToFirst()?cursor.getString(0):"main.cpp";
+                    ByteArrayOutputStream buf=new ByteArrayOutputStream();
+                    byte[] block=new byte[8192];
+                    int n;
+                    while((n=stream.read(block))!=-1){
+                        if(buf.size()+n>524288)throw new IOException();
+                        buf.write(block,0,n);
+                    }
+                    String encoded=android.util.Base64.encodeToString(buf.toByteArray(),android.util.Base64.NO_WRAP);
+                    String js="window.loadSource("+org.json.JSONObject.quote(file)+",Uint8Array.from(atob('"+encoded+"'),c=>c.charCodeAt(0)))";
+                    runOnUiThread(()->web.evaluateJavascript(js,null));
+                }catch(Exception e){runOnUiThread(()->notice("Cannot read file (max 512 KB)"));}
+            }).start();
+            return;
+        }
         if(request!=1)return;
         String text=pending;
         pending=null;

@@ -1,7 +1,8 @@
+import {EditorState} from '@codemirror/state'
 import {EditorView,lineNumbers,highlightActiveLine,highlightActiveLineGutter,keymap,drawSelection} from '@codemirror/view'
 import {history,defaultKeymap,historyKeymap,indentWithTab} from '@codemirror/commands'
 import {cpp} from '@codemirror/lang-cpp'
-import {syntaxHighlighting,HighlightStyle,bracketMatching} from '@codemirror/language'
+import {indentUnit,syntaxHighlighting,HighlightStyle,bracketMatching} from '@codemirror/language'
 import {closeBrackets,closeBracketsKeymap} from '@codemirror/autocomplete'
 import {tags as t} from '@lezer/highlight'
 const $=id=>document.getElementById(id)
@@ -22,8 +23,9 @@ function update(state){
  $('pos').textContent='Ln '+line.number+', Col '+(head-line.from+1)
  $('editor').parentNode.classList.toggle('long',state.doc.lines*26+85>$('editor').clientHeight)
 }
+import {editorTools,bindTools,markErrors} from './tools.js'
 const view=new EditorView({parent:$('editor'),doc:read('code')??initial,extensions:[
- cpp(),EditorView.lineWrapping,history(),lineNumbers(),highlightActiveLine(),highlightActiveLineGutter(),drawSelection(),bracketMatching(),closeBrackets(),
+ cpp(),editorTools,indentUnit.of('    '),EditorState.tabSize.of(4),EditorView.lineWrapping,history(),lineNumbers(),highlightActiveLine(),highlightActiveLineGutter(),drawSelection(),bracketMatching(),closeBrackets(),
  keymap.of([...closeBracketsKeymap,...defaultKeymap,...historyKeymap,indentWithTab]),
  EditorView.contentAttributes.of({autocapitalize:'off',autocorrect:'off','aria-label':'C++ editor'}),
  EditorView.updateListener.of(u=>{if(u.docChanged)store('code',u.state.doc.toString());if(u.selectionSet||u.docChanged)update(u.state)}),
@@ -56,6 +58,13 @@ $('save').onclick=()=>{
 const input=$('stdin'),panel=$('console'),aside=document.querySelector('aside')
 const button=$('run'),label=button.lastChild
 let worker,timer,cancel,send
+bindTools(view,(file,text)=>{
+ cancel?.()
+ name.value=file.replace(/\.(cpp|cc|cxx|c|h|hpp|txt)$/i,'')
+ normalize()
+ view.dispatch({changes:{from:0,to:view.state.doc.length,insert:text},selection:{anchor:0},scrollIntoView:true})
+ show('')
+})
 function show(text,waiting=false){
  out.textContent=text
  input.hidden=!waiting
@@ -78,7 +87,9 @@ function submitLine(){
  }
 }
 function task(run){
+ view.contentDOM.blur()
  const code=view.state.doc.toString()
+ markErrors(view,'')
  $('compile').disabled=true
  label.textContent='Stop'
  function done(message,bad=false){
@@ -116,6 +127,7 @@ function task(run){
    show(d.output,true)
    return
   }
+  if(d.error&&view.state.doc.toString()===code)markErrors(view,d.error)
   if(d.error)return done(d.error.replaceAll('main.cpp',()=>name.value),true)
   if(d.exitCode)return done(d.output+'\nExit code '+d.exitCode,true)
   done(d.output)

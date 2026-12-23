@@ -80,3 +80,17 @@ aside.waiting h2::after{content:'Enter input  ↵';margin-left:auto;font:12px In
  nav{grid-column:2;grid-row:1;gap:6px}button,#run{flex:1;padding:0 4px;font-size:12px;gap:4px;height:36px}
  section{grid-column:1;grid-template-rows:36px 1fr 24px}aside{grid-column:2}aside>div{padding:10px}footer{visibility:visible}
 }
+.bar{gap:6px}
+.bar label,.bar input{min-width:0}
+.tools{display:flex;margin-left:auto}
+.tools button,#keys button{background:none;border:0;padding:0;width:36px;height:40px;color:#dfdfdc}
+.tools button:active,#keys button:active{background:#403819;color:var(--accent)}
+.lang{margin:0;white-space:nowrap}
+#keys:not([hidden]){position:fixed;display:flex;overflow-x:auto;bottom:0;left:0;right:0;background:#1e1f21;border-top:1px solid var(--border);z-index:5;scrollbar-width:none;padding-bottom:env(safe-area-inset-bottom)}
+#keys button{flex:none;font:18px Mono;width:clamp(32px,9.8vw,46px);touch-action:pan-x}
+body.typing main{height:calc(100dvh - 42px);min-height:300px}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#ffe073;color:#161719;padding:10px;border-radius:10px;z-index:20}
+.cm-line.compile-error{background:#ff485523!important;text-decoration:underline wavy #ff6565;text-underline-offset:4px;box-shadow:inset 3px 0 #ff6565}
+.cm-editor .cm-tooltip-autocomplete{background:#242527;color:white;border:1px solid #555;border-radius:6px}
+.cm-editor .cm-tooltip-autocomplete ul li{padding:5px 12px}
+.cm-editor .cm-tooltip-autocomplete ul li[aria-selected]{background:#ffd42a;color:#161719}

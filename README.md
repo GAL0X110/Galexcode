@@ -2,7 +2,7 @@
 
 An offline C++17 IDE for Android 8+ with a dark yellow theme, interactive console, compiler diagnostics and plain .cpp export.
 
-[Download Galexcode 1.3](https://galexcode-android.aquaticpark512.chatgpt.site/?v=1.3)
+[Download Galexcode 1.4](https://galexcode-android.aquaticpark512.chatgpt.site/?v=1.4)
 
 <img src="android/yellow.png" width="310" alt="Galexcode editor and console">
 
